@@ -21,7 +21,7 @@ export default function ProjectFooter({ children }) {
   }, []);
   return <footer ref={footer} className="project-footer" aria-label="Project credits">
     <p className="project-credit">Built through the <a href="https://criticalai.commons.gc.cuny.edu/">Critical AI Literacy Institute</a>. A continuing project with the <a href="https://ailab.gc.cuny.edu/">CUNY AI Lab</a>.</p>
-    {import.meta.env.VITE_ACCOUNT_WORKSPACE === 'true' && <a className="project-guide" href={GUIDE_URL} target="_blank" rel="noopener noreferrer">Guide<span className="sr-only"> (opens in a new tab)</span></a>}
+    {import.meta.env.VITE_ACCOUNT_WORKSPACE === 'true' && <a className="project-guide" href={GUIDE_URL} target="_blank" rel="noopener noreferrer">Guide{' '}<span className="sr-only">(opens in a new tab)</span></a>}
     {children}
   </footer>;
 }
