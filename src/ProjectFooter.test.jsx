@@ -1,9 +1,10 @@
 import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import ProjectFooter, { GUIDE_URL } from './ProjectFooter.jsx';
 
-afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
+beforeEach(() => { vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} }); });
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 it('links the account workspace to its guide on the Lab website in a new tab', () => {
   vi.stubEnv('VITE_ACCOUNT_WORKSPACE', 'true');
