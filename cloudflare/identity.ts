@@ -67,7 +67,8 @@ async function principalFromGrants(request: Request, env: IdentityEnv,
   const value = membership as Record<string, unknown>;
   if (value.ok === false && value.code === 'not_admitted') return authFailure(403, 'admission_required');
   if (value.ok !== true || !['member', 'admin'].includes(String(value.accessRole))
-    || !['person', 'person-plus', 'admin'].includes(String(value.budgetScope))
+    // Admission owns the list of allowance levels, so any level it names is accepted.
+    || typeof value.budgetScope !== 'string' || !value.budgetScope
     || (value.accessRole === 'admin') !== (value.budgetScope === 'admin')
     || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0
     || typeof value.expiresAt !== 'string' || !Number.isFinite(Date.parse(value.expiresAt))) return authFailure(503, 'admission_unavailable');

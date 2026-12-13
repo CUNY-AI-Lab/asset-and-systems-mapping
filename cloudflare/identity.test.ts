@@ -97,6 +97,17 @@ test('fresh Admission expiry, role and membership govern every request', async (
   const result = await authorize(request(), env) as Response;
   expect(result.status).toBe(503); expect(await result.text()).not.toContain('private details');
 });
+test('every allowance level Admission gives a member can sign in, and none makes an admin', async () => {
+  const { env, membership } = await environment();
+  for (const level of ['person', 'class-leader', 'person-plus', 'a-later-level']) {
+    membership.budgetScope = level;
+    expect(await authorize(request(), env)).toMatchObject({ subject: TEST_SUBJECTS.alice, admin: false });
+  }
+  for (const level of ['admin', '', undefined, null, 5]) {
+    Object.assign(membership, { budgetScope: level });
+    expect((await authorize(request(), env) as Response).status).toBe(503);
+  }
+});
 test('PKCE sign-in keeps proofs and opaque sessions in HttpOnly cookies and rejects non-v4 codes', async () => {
   let calls = 0;
   const token = `${crypto.randomUUID()}.${'s'.repeat(43)}`;
