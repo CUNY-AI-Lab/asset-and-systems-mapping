@@ -30,13 +30,13 @@ importers:
         version: 5.3.0
       '@hono/node-server':
         specifier: 2.1.6
-        version: 2.1.6(hono@4.13.18)
+        version: 2.1.6(hono@4.13.26)
       '@vitejs/plugin-react':
         specifier: 6.0.5
         version: 6.0.5(vite@8.2.4(@types/node@26.5.0)(esbuild@0.28.1))
       hono:
-        specifier: 4.13.18
-        version: 4.13.18
+        specifier: 4.13.26
+        version: 4.13.26
       mammoth:
         specifier: 1.12.0
         version: 1.12.0
@@ -208,15 +208,15 @@ packages:
     engines: {node: '>=20.19.0'}
 
   '@cuny-ai-lab/cail-client@6.2.2':
-    resolution: {integrity: sha512-5Pcdu++6cHKjlBRVC/JtRPORzd6qE3LbR/0qnhbzTmLrZASUibFOQZ3Xbh7p1JQNMqF1H5DSkKXwhMGd324BWw==, tarball: https://npm.pkg.github.com/download/@cuny-ai-lab/cail-client/6.2.2/6efb4d2e477e255737f44899d98c606099c61ac1}
+    resolution: {integrity: sha512-4aBjULb7Bd7O8kBT7lrM5OGC7sTHkTp9Lc/5mMpK9f+QRSCkEK+eUCJjl/+ZPRdXoOk+XpyUdLZB8OtUvE5+xQ==}
     engines: {node: '>=20'}
 
   '@cuny-ai-lab/cail-identity@5.2.6':
-    resolution: {integrity: sha512-eaSX7lfSzZLqceTwiqkfz0I9EwFXHch3dNlpoHy+EzbHHRKwBz45mJGBpaK6znp7BAUJiJDffTw7t10JR+pslQ==, tarball: https://npm.pkg.github.com/download/@cuny-ai-lab/cail-identity/5.2.6/9744f7c35813cda8e6f07804a5d99fc1250e42f6}
+    resolution: {integrity: sha512-j4Klru5ivG6ZWoGQBvIIiI2v7EDwDPiDIOvzsOV73n7LrUj3deCXM4tzFTfhZntaYdonFh4lJ9xs933YwNRnNA==}
     engines: {node: '>=20'}
 
   '@cuny-ai-lab/cail-log@0.6.4':
-    resolution: {integrity: sha512-HnHbutsDhZyBD/SD8YFSITycujuX1Lhc1xHaELEemk2dYKPA5IF5fFlwyfkIqsZiCpaJdWo7H2QPQnD2uHXmYQ==, tarball: https://npm.pkg.github.com/download/@cuny-ai-lab/cail-log/0.6.4/7d30c2cf3e0b915eef23a2348cc5d3685cb208cc}
+    resolution: {integrity: sha512-j/YEmBC1hi/64rYTmHp8sawk5xJCQMCBU0F2ZllFIMbXMEG3mq0yF5SYo9sgqjn0MHy+ZQLdE2Svbz/oUbOTRA==}
     engines: {node: '>=20'}
 
   '@emnapi/runtime@1.11.3':
@@ -1105,8 +1105,8 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  hono@4.13.18:
-    resolution: {integrity: sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==}
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   html-encoding-sniffer@6.0.0:
@@ -1872,9 +1872,9 @@ snapshots:
 
   '@fontsource-variable/source-serif-4@5.3.0': {}
 
-  '@hono/node-server@2.1.6(hono@4.13.18)':
+  '@hono/node-server@2.1.6(hono@4.13.26)':
     dependencies:
-      hono: 4.13.18
+      hono: 4.13.26
 
   '@img/colour@1.1.0': {}
 
@@ -2378,7 +2378,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  hono@4.13.18: {}
+  hono@4.13.26: {}
 
   html-encoding-sniffer@6.0.0:
     dependencies:
