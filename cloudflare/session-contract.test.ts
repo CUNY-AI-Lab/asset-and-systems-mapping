@@ -207,6 +207,7 @@ test.each([401,403,503])('callback denial %s supplies fixed HTML recovery withou
   expect(response.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
   const html = await response.text();
   expect(html).toContain(status === 403 ? 'Request Lab access' : '/auth/start');
+  expect(html.includes('href="https://ailab.gc.cuny.edu/faq/#class-review"')).toBe(status === 403);
   expect(html).not.toContain(t.saved.state);
   expect(html).not.toContain('private');
   expect(html).not.toContain('<script');

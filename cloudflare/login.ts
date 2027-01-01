@@ -56,7 +56,7 @@ export function signInFailure(request: Request, status = 401): Response {
   const code = safe === 401 ? 'authentication_required' : safe === 403 ? 'admission_required'
     : safe === 429 ? 'sign_in_rate_limited' : 'identity_unavailable';
   const action = safe === 403
-    ? '<p><a href="https://ailab.gc.cuny.edu/request-access/">Request Lab access</a></p><p><a href="mailto:ailab@gc.cuny.edu">Contact the Lab</a></p>'
+    ? '<p><a href="https://ailab.gc.cuny.edu/request-access/">Request Lab access</a></p><p>Teaching a class? Before you apply, read <a href="https://ailab.gc.cuny.edu/faq/#class-review">how the Lab reviews class applications</a>.</p><p><a href="mailto:ailab@gc.cuny.edu">Contact the Lab</a></p>'
     : `<p><a href="/auth/start">${safe === 401 ? 'CUNY Login' : 'Try again'}</a></p>`;
   const response = isDocumentNavigation(request) ? recoveryPage(safe, title, message, action)
     : Response.json({ error: message, details: { code } }, { status: safe, headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' } });

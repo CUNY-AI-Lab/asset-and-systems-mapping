@@ -41,7 +41,7 @@ export default function AccountDashboard({ account, courses, courseError, quota,
           {courseError && <p role="status">{courseError}</p>}
         </section>
       </div>
-      <nav className="account-resources" aria-label="CUNY AI Lab resources"><a href="https://ailab.gc.cuny.edu">CUNY AI Lab</a><a href="https://ailab.gc.cuny.edu/request-access/">Request access</a><a href="mailto:ailab@gc.cuny.edu">Contact</a></nav>
+      <nav className="account-resources" aria-label="CUNY AI Lab resources"><a href="https://ailab.gc.cuny.edu">CUNY AI Lab</a><a href="https://ailab.gc.cuny.edu/request-access/">Request access</a><a href="https://ailab.gc.cuny.edu/faq/#class-review">How class applications are reviewed</a><a href="mailto:ailab@gc.cuny.edu">Contact</a></nav>
     </div>
     {instructor && (visitedInstructor || selected === 'instructor') && <div id="account-panel-instructor" role="tabpanel" aria-labelledby="account-tab-instructor" hidden={selected !== 'instructor'}>
       {account.course?.guestInstructor && <p className="account-role">Guest instructor · {account.course.name}</p>}
